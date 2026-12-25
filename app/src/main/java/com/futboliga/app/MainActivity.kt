@@ -191,8 +191,7 @@ private fun HeroPhotoCard() {
             Surface(color = Green, shape = RoundedCornerShape(20.dp)) {
                 Text("فوتبال، فراتر از ۹۰ دقیقه", color = Color(0xFF052015), modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp), fontSize = 9.sp, fontWeight = FontWeight.Black)
             }
-            Text("نبض فوتبال ایران
-در دستان توست", color = Color.White, fontSize = 23.sp, lineHeight = 30.sp, fontWeight = FontWeight.Black)
+            Text("نبض فوتبال ایران\\nدر دستان توست", color = Color.White, fontSize = 23.sp, lineHeight = 30.sp, fontWeight = FontWeight.Black)
             Text("نتایج • اخبار • جدول لیگ‌ها", color = Color(0xFFE2F5EA), fontSize = 11.sp, fontWeight = FontWeight.Medium)
         }
         Icon(Icons.Default.SportsSoccer, null, tint = Color.White.copy(alpha = .8f), modifier = Modifier.align(Alignment.BottomEnd).padding(17.dp).size(38.dp))
