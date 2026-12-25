@@ -281,42 +281,49 @@ private fun HeroCard() {
 private fun MatchPreviewCard(panel: Color, raised: Color, ink: Color, muted: Color, primary: Color) {
     val home = IranLeagueClubs.first { it.name == "پرسپولیس تهران" }
     val away = IranLeagueClubs.first { it.name == "استقلال تهران" }
-    Card(Modifier.fillMaxWidth().shadow(10.dp, RoundedCornerShape(23.dp)),
-        shape = RoundedCornerShape(23.dp), colors = CardDefaults.cardColors(containerColor = panel)) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(13.dp)) {
+    Box(
+        Modifier.fillMaxWidth().shadow(18.dp, RoundedCornerShape(26.dp))
+            .clip(RoundedCornerShape(26.dp))
+            .background(Brush.linearGradient(listOf(Color(0xFF202C46), Color(0xFF111A2D), Color(0xFF292039))))
+            .border(1.dp, Color.White.copy(alpha = .09f), RoundedCornerShape(26.dp))
+    ) {
+        Canvas(Modifier.fillMaxSize()) {
+            drawCircle(Color(0xFFFF7048).copy(alpha = .11f), size.height * .8f, Offset(size.width * .98f, size.height * .12f))
+            drawCircle(Color(0xFF70D6FF).copy(alpha = .08f), size.height * .65f, Offset(size.width * .02f, size.height * .92f))
+        }
+        Column(Modifier.padding(17.dp), verticalArrangement = Arrangement.spacedBy(17.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(raised), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Default.EmojiEvents, null, tint = Gold, modifier = Modifier.size(18.dp))
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text("بازی ویژه", color = Color(0xFFFFA080), fontSize = 10.sp, fontWeight = FontWeight.Black)
+                    Text("لیگ برتر خلیج فارس", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.ExtraBold)
                 }
-                Spacer(Modifier.width(8.dp))
-                Column(Modifier.weight(1f)) {
-                    Text("لیگ برتر خلیج فارس", color = ink, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                    Text("مسابقه منتخب", color = muted, fontSize = 9.sp)
-                }
-                Surface(color = primary.copy(alpha = 0.15f), shape = RoundedCornerShape(18.dp)) {
-                    Text("پیش‌نمایش", color = primary, modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp), fontSize = 9.sp, fontWeight = FontWeight.Bold)
+                Surface(color = Color(0xFFFF7048).copy(alpha = .16f), shape = RoundedCornerShape(10.dp)) {
+                    Text("دربی تهران", color = Color(0xFFFFA080), modifier = Modifier.padding(horizontal = 11.dp, vertical = 7.dp),
+                        fontSize = 9.sp, fontWeight = FontWeight.Black)
                 }
             }
-            Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                    ClubLogo(home, 66)
-                    Text(home.name, color = ink, fontSize = 11.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp))
+                .background(Color.White.copy(alpha = .055f)).padding(horizontal = 9.dp, vertical = 17.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ClubLogo(home, 68)
+                    Text("پرسپولیس", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Black)
                 }
-                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("— : —", color = ink, fontSize = 24.sp, fontWeight = FontWeight.Black)
-                    Text("VS", color = muted, fontSize = 9.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 2.sp)
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("— : —", color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.Black, letterSpacing = 1.sp)
+                    Text("VS", color = Color(0xFFFFB45B), fontSize = 10.sp, fontWeight = FontWeight.Black, letterSpacing = 3.sp)
                 }
-                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                    ClubLogo(away, 66)
-                    Text(away.name, color = ink, fontSize = 11.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ClubLogo(away, 68)
+                    Text("استقلال", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Black)
                 }
             }
-            HorizontalDivider(color = muted.copy(alpha = 0.15f))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Default.CalendarMonth, null, tint = muted, modifier = Modifier.size(15.dp))
-                Spacer(Modifier.width(6.dp))
-                Text("زمان و نتیجه پس از اتصال سرویس مسابقات نمایش داده می‌شود", color = muted, fontSize = 9.sp, modifier = Modifier.weight(1f))
-                Icon(Icons.Default.ChevronLeft, null, tint = primary, modifier = Modifier.size(18.dp))
+                Icon(Icons.Default.Info, null, tint = Color(0xFF70D6FF), modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(7.dp))
+                Text("زمان و نتیجه پس از اتصال سرویس مسابقات نمایش داده می‌شود",
+                    color = Color(0xFFB4C0D4), fontSize = 9.sp, modifier = Modifier.weight(1f))
+                Icon(Icons.Default.ChevronLeft, null, tint = Color(0xFFFF805B), modifier = Modifier.size(19.dp))
             }
         }
     }
