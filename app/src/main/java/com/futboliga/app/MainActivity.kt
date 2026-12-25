@@ -251,8 +251,7 @@ private fun HeroCard() {
                 Box(Modifier.size(7.dp).clip(CircleShape).background(Color(0xFFFF7048)))
                 Text("فصل ۱۴۰۵–۱۴۰۶  /  لیگ برتر", color = Color(0xFFFFC1A9), fontSize = 10.sp, fontWeight = FontWeight.Bold)
             }
-            Text("فوتبال، فقط
-یک بازی نیست.", color = Color.White, fontSize = 30.sp,
+            Text("فوتبال، فقط\nیک بازی نیست.", color = Color.White, fontSize = 30.sp,
                 lineHeight = 38.sp, fontWeight = FontWeight.Black, letterSpacing = (-.6).sp)
             Text("تمام اتفاقات فوتبال ایران را دنبال کن", color = Color(0xFFD8E2F3), fontSize = 11.sp, fontWeight = FontWeight.Medium)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
