@@ -79,33 +79,43 @@ fun FutboligaApp() {
     var darkMode by remember { mutableStateOf(true) }
     var selectedTab by remember { mutableIntStateOf(0) }
     var selectedFilter by remember { mutableIntStateOf(0) }
-    val background = if (darkMode) Night else Color(0xFFF1F5F7)
-    val panel = if (darkMode) NightPanel else Color.White
-    val raised = if (darkMode) NightRaised else Color(0xFFE7EEF2)
-    val ink = if (darkMode) WhiteInk else Color(0xFF162536)
-    val muted = if (darkMode) MutedInk else Color(0xFF6D8292)
-    val primary = if (darkMode) Lime else Color(0xFF287B55)
-
+    val background = if (darkMode) Color(0xFF080D19) else Color(0xFFF2F4F8)
+    val panel = if (darkMode) Color(0xFF141D30) else Color.White
+    val raised = if (darkMode) Color(0xFF202C43) else Color(0xFFE7ECF3)
+    val ink = if (darkMode) Color(0xFFF5F7FC) else Color(0xFF172238)
+    val muted = if (darkMode) Color(0xFF98A6BE) else Color(0xFF718096)
+    val primary = if (darkMode) Color(0xFFFF7048) else Color(0xFFE65332)
     MaterialTheme(
-        colorScheme = if (darkMode) darkColorScheme(primary = Lime, secondary = Aqua, background = background, surface = panel)
-        else lightColorScheme(primary = Color(0xFF287B55), secondary = Color(0xFF1E9B8C), background = background, surface = panel)
+        colorScheme = if (darkMode) darkColorScheme(primary = primary, secondary = Color(0xFF70D6FF), background = background, surface = panel)
+        else lightColorScheme(primary = primary, secondary = Color(0xFF168DB7), background = background, surface = panel)
     ) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
             Scaffold(
                 containerColor = background,
                 bottomBar = {
-                    NavigationBar(containerColor = panel, tonalElevation = 12.dp) {
+                    NavigationBar(
+                        containerColor = if (darkMode) Color(0xFF10182A) else Color.White,
+                        tonalElevation = 0.dp,
+                        windowInsets = WindowInsets.navigationBars
+                    ) {
                         val labels = listOf("خانه", "لیگ‌ها", "نتایج", "اخبار", "بیشتر")
-                        val icons = listOf(Icons.Default.Home, Icons.Default.EmojiEvents, Icons.Default.SportsSoccer, Icons.Default.Article, Icons.Default.MoreHoriz)
+                        val icons = listOf(Icons.Default.Home, Icons.Default.EmojiEvents, Icons.Default.SportsSoccer, Icons.Default.Article, Icons.Default.Menu)
                         labels.forEachIndexed { index, label ->
                             NavigationBarItem(
                                 selected = selectedTab == index,
                                 onClick = { selectedTab = index },
-                                icon = { Icon(icons[index], contentDescription = label, modifier = Modifier.size(21.dp)) },
-                                label = { Text(label, fontSize = 10.sp, fontWeight = FontWeight.SemiBold) },
+                                icon = {
+                                    Box(
+                                        Modifier.clip(RoundedCornerShape(13.dp))
+                                            .background(if (selectedTab == index) primary.copy(alpha = 0.17f) else Color.Transparent)
+                                            .padding(horizontal = 13.dp, vertical = 6.dp),
+                                        contentAlignment = Alignment.Center
+                                    ) { Icon(icons[index], contentDescription = label, modifier = Modifier.size(21.dp)) }
+                                },
+                                label = { Text(label, fontSize = 10.sp, fontWeight = if (selectedTab == index) FontWeight.Black else FontWeight.Medium) },
                                 colors = NavigationBarItemDefaults.colors(
                                     selectedIconColor = primary, selectedTextColor = primary,
-                                    indicatorColor = primary.copy(alpha = 0.13f),
+                                    indicatorColor = Color.Transparent,
                                     unselectedIconColor = muted, unselectedTextColor = muted
                                 )
                             )
@@ -113,51 +123,57 @@ fun FutboligaApp() {
                     }
                 }
             ) { safeArea ->
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize().padding(safeArea),
-                    contentPadding = PaddingValues(start = 17.dp, end = 17.dp, top = 14.dp, bottom = 28.dp),
-                    verticalArrangement = Arrangement.spacedBy(22.dp)
-                ) {
-                    item { TopBar(ink, muted, darkMode) { darkMode = !darkMode } }
-                    item { HeroCard() }
-                    item {
-                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            SectionHeader("مسابقات", "تقویم مسابقات", ink, muted)
-                            val filters = listOf("همه", "لیگ برتر", "جام حذفی", "آسیا", "تیم ملی")
-                            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                items(filters.size) { index ->
-                                    val selected = selectedFilter == index
-                                    val chipColor by animateColorAsState(if (selected) primary else panel, label = "league-filter")
-                                    Surface(
-                                        onClick = { selectedFilter = index },
-                                        shape = RoundedCornerShape(24.dp),
-                                        color = chipColor,
-                                        border = if (selected) null else androidx.compose.foundation.BorderStroke(1.dp, muted.copy(alpha = 0.16f))
-                                    ) {
-                                        Text(filters[index], modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
-                                            color = if (selected) Color(0xFF102018) else muted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                Box(Modifier.fillMaxSize().background(
+                    Brush.verticalGradient(listOf(background, if (darkMode) Color(0xFF10192B) else Color(0xFFE9EFF6), background))
+                ).padding(safeArea)) {
+                    Canvas(Modifier.fillMaxSize()) {
+                        drawCircle(Color(0xFF3159A8).copy(alpha = if (darkMode) .13f else .05f), size.width * .55f, Offset(size.width * .98f, size.height * .08f))
+                        drawCircle(Color(0xFFFF7048).copy(alpha = if (darkMode) .08f else .035f), size.width * .42f, Offset(size.width * .02f, size.height * .38f))
+                        for (i in 0..11) {
+                            val y = size.height * (i / 11f)
+                            drawLine(Color.White.copy(alpha = if (darkMode) .018f else .035f), Offset(0f, y), Offset(size.width, y), 1f)
+                        }
+                    }
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(start = 17.dp, end = 17.dp, top = 13.dp, bottom = 30.dp),
+                        verticalArrangement = Arrangement.spacedBy(24.dp)
+                    ) {
+                        item { TopBar(ink, muted, darkMode) { darkMode = !darkMode } }
+                        item { HeroCard() }
+                        item {
+                            Column(verticalArrangement = Arrangement.spacedBy(13.dp)) {
+                                SectionHeader("مسابقات", "تقویم مسابقات", ink, muted)
+                                val filters = listOf("همه", "لیگ برتر", "جام حذفی", "آسیا", "تیم ملی")
+                                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    items(filters.size) { index ->
+                                        val selected = selectedFilter == index
+                                        Surface(
+                                            onClick = { selectedFilter = index },
+                                            shape = RoundedCornerShape(12.dp),
+                                            color = if (selected) primary else panel,
+                                            border = if (selected) null else androidx.compose.foundation.BorderStroke(1.dp, muted.copy(alpha = .14f))
+                                        ) {
+                                            Text(filters[index], modifier = Modifier.padding(horizontal = 15.dp, vertical = 10.dp),
+                                                color = if (selected) Color.White else muted, fontSize = 11.sp,
+                                                fontWeight = if (selected) FontWeight.Black else FontWeight.SemiBold)
+                                        }
                                     }
                                 }
+                                MatchPreviewCard(panel, raised, ink, muted, primary)
                             }
-                            MatchPreviewCard(panel, raised, ink, muted, primary)
                         }
-                    }
-                    item {
-                        Column(verticalArrangement = Arrangement.spacedBy(11.dp)) {
+                        item { Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                             SectionHeader("جدول لیگ برتر", "جدول کامل", ink, muted)
                             StandingsPreview(panel, raised, ink, muted, primary)
-                        }
-                    }
-                    item {
-                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        } }
+                        item { Column(verticalArrangement = Arrangement.spacedBy(13.dp)) {
                             SectionHeader("باشگاه‌های لیگ برتر", "۱۸ تیم", ink, muted)
                             LazyRow(horizontalArrangement = Arrangement.spacedBy(13.dp)) {
                                 items(IranLeagueClubs) { ClubTile(it, ink, muted, panel) }
                             }
-                        }
-                    }
-                    item {
-                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        } }
+                        item { Column(verticalArrangement = Arrangement.spacedBy(13.dp)) {
                             SectionHeader("تصاویر و گزارش‌ها", "همه خبرها", ink, muted)
                             Row(horizontalArrangement = Arrangement.spacedBy(11.dp)) {
                                 NewsTile("از سکو تا مستطیل سبز", "گزارش تصویری فوتبال",
@@ -167,12 +183,10 @@ fun FutboligaApp() {
                                     "https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=900&q=88",
                                     panel, ink, muted, Modifier.weight(1f))
                             }
-                        }
-                    }
-                    item { StatsBanner(ink, muted) }
-                    item {
-                        Text("فوتبالیگا • همه فوتبال ایران، یک‌جا", color = muted, fontSize = 10.sp,
-                            textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 2.dp))
+                        } }
+                        item { StatsBanner(ink, muted) }
+                        item { Text("فوتبالیگا  •  خانه فوتبال ایران", color = muted, fontSize = 10.sp,
+                            textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 2.dp)) }
                     }
                 }
             }
@@ -184,19 +198,19 @@ fun FutboligaApp() {
 private fun TopBar(ink: Color, muted: Color, darkMode: Boolean, onTheme: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(
-            Modifier.size(46.dp).shadow(12.dp, RoundedCornerShape(15.dp)).clip(RoundedCornerShape(15.dp))
-                .background(Brush.linearGradient(listOf(Lime, Aqua))),
+            Modifier.size(49.dp).shadow(14.dp, RoundedCornerShape(17.dp)).clip(RoundedCornerShape(17.dp))
+                .background(Brush.linearGradient(listOf(Color(0xFFFF815A), Color(0xFFFFB45B)))),
             contentAlignment = Alignment.Center
         ) {
-            Icon(Icons.Default.SportsSoccer, null, tint = Color(0xFF092117), modifier = Modifier.size(29.dp))
+            Icon(Icons.Default.SportsSoccer, null, tint = Color(0xFF211523), modifier = Modifier.size(29.dp))
         }
-        Spacer(Modifier.width(10.dp))
+        Spacer(Modifier.width(11.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
-            Text("فوتبالیگا", color = ink, fontSize = 22.sp, fontWeight = FontWeight.Black)
-            Text("F U T B O L I G A", color = muted, fontSize = 8.sp, fontWeight = FontWeight.Bold)
+            Text("فوتبالیگا", color = ink, fontSize = 24.sp, fontWeight = FontWeight.Black, letterSpacing = (-.7).sp)
+            Text("نبض فوتبال ایران", color = muted, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, letterSpacing = .4.sp)
         }
         IconButton(onClick = onTheme) {
-            Icon(if (darkMode) Icons.Default.LightMode else Icons.Default.DarkMode, "تغییر پوسته", tint = Gold)
+            Icon(if (darkMode) Icons.Default.LightMode else Icons.Default.DarkMode, "تغییر پوسته", tint = Color(0xFFFFB45B))
         }
         IconButton(onClick = {}) { Icon(Icons.Default.Search, "جستجو", tint = ink) }
     }
@@ -205,9 +219,9 @@ private fun TopBar(ink: Color, muted: Color, darkMode: Boolean, onTheme: () -> U
 @Composable
 private fun HeroCard() {
     Box(
-        Modifier.fillMaxWidth().height(238.dp).shadow(20.dp, RoundedCornerShape(27.dp))
-            .clip(RoundedCornerShape(27.dp))
-            .background(Brush.linearGradient(listOf(Color(0xFF123B35), Color(0xFF081827), Color(0xFF0B1826))))
+        Modifier.fillMaxWidth().height(252.dp).shadow(22.dp, RoundedCornerShape(30.dp))
+            .clip(RoundedCornerShape(30.dp))
+            .background(Brush.linearGradient(listOf(Color(0xFF263F72), Color(0xFF101B34), Color(0xFF321F35))))
     ) {
         AsyncImage(
             model = "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=1400&q=90",
@@ -215,42 +229,50 @@ private fun HeroCard() {
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize()
         )
-        Canvas(Modifier.fillMaxSize()) {
-            val stroke = 1.3.dp.toPx()
-            val line = Color.White.copy(alpha = 0.19f)
-            drawRect(line, Offset(size.width * 0.08f, size.height * 0.12f),
-                Size(size.width * 0.84f, size.height * 0.76f), style = Stroke(stroke))
-            drawCircle(line, size.height * 0.22f, Offset(size.width * 0.76f, size.height * 0.5f), style = Stroke(stroke))
-            drawLine(line, Offset(size.width * 0.5f, size.height * 0.12f),
-                Offset(size.width * 0.5f, size.height * 0.88f), strokeWidth = stroke)
-            drawCircle(Lime.copy(alpha = 0.12f), size.height * 0.67f, Offset(size.width * 0.92f, size.height * 0.08f))
-        }
         Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(
-            listOf(Color(0xF0061722), Color(0xC9081D28), Color(0x35101C28))
+            listOf(Color(0xF0081020), Color(0xC90B1730), Color(0x35101C28))
         )))
-        Column(
-            Modifier.align(Alignment.CenterStart).padding(horizontal = 20.dp, vertical = 19.dp),
-            verticalArrangement = Arrangement.spacedBy(9.dp)
-        ) {
-            Surface(color = Lime.copy(alpha = 0.96f), shape = RoundedCornerShape(22.dp)) {
-                Text("فصل ۱۴۰۵–۱۴۰۶  •  لیگ برتر", color = Color(0xFF102018),
-                    modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp), fontSize = 9.sp, fontWeight = FontWeight.Black)
+        Canvas(Modifier.fillMaxSize()) {
+            val stroke = 1.4.dp.toPx()
+            val line = Color.White.copy(alpha = .17f)
+            drawCircle(Color(0xFFFF7048).copy(alpha = .15f), size.height * .55f, Offset(size.width * .92f, size.height * .12f))
+            drawCircle(line, size.height * .27f, Offset(size.width * .82f, size.height * .53f), style = Stroke(stroke))
+            drawLine(line, Offset(size.width * .68f, 0f), Offset(size.width * .68f, size.height), strokeWidth = stroke)
+            for (i in 0..5) {
+                val x = size.width * (.08f + i * .12f)
+                drawLine(Color.White.copy(alpha = .035f), Offset(x, 0f), Offset(x, size.height), 1f)
             }
-            Text("فوتبال ایران،\nبا تمام جزئیات", color = Color.White, fontSize = 27.sp,
-                lineHeight = 34.sp, fontWeight = FontWeight.Black)
-            Text("مسابقه‌ها، باشگاه‌ها، جدول و خبرها", color = Color(0xFFD8E8EC), fontSize = 11.sp, fontWeight = FontWeight.Medium)
+        }
+        Column(
+            Modifier.align(Alignment.CenterStart).padding(start = 21.dp, end = 21.dp, top = 19.dp, bottom = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(11.dp)
+        ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                Icon(Icons.Default.EmojiEvents, null, tint = Gold, modifier = Modifier.size(17.dp))
-                Text("۱۸ باشگاه حاضر در لیگ", color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                Box(Modifier.size(7.dp).clip(CircleShape).background(Color(0xFFFF7048)))
+                Text("فصل ۱۴۰۵–۱۴۰۶  /  لیگ برتر", color = Color(0xFFFFC1A9), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+            }
+            Text("فوتبال، فقط
+یک بازی نیست.", color = Color.White, fontSize = 30.sp,
+                lineHeight = 38.sp, fontWeight = FontWeight.Black, letterSpacing = (-.6).sp)
+            Text("تمام اتفاقات فوتبال ایران را دنبال کن", color = Color(0xFFD8E2F3), fontSize = 11.sp, fontWeight = FontWeight.Medium)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Surface(color = Color(0xFFFF7048), shape = RoundedCornerShape(10.dp)) {
+                    Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text("کشف دنیای فوتبال", color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Black)
+                        Spacer(Modifier.width(5.dp))
+                        Icon(Icons.Default.ArrowBack, null, tint = Color.White, modifier = Modifier.size(13.dp))
+                    }
+                }
+                Text("۱۸ باشگاه لیگ برتر", color = Color.White.copy(alpha = .85f), fontSize = 9.sp, fontWeight = FontWeight.SemiBold)
             }
         }
         Box(
-            Modifier.align(Alignment.BottomEnd).padding(17.dp).size(52.dp).clip(CircleShape)
-                .background(Brush.linearGradient(listOf(Lime.copy(alpha = 0.9f), Aqua.copy(alpha = 0.9f))))
-                .border(1.dp, Color.White.copy(alpha = 0.45f), CircleShape),
+            Modifier.align(Alignment.BottomEnd).padding(18.dp).size(55.dp).clip(CircleShape)
+                .background(Brush.linearGradient(listOf(Color(0xFFFF8B61), Color(0xFFFFC16C))))
+                .border(1.dp, Color.White.copy(alpha = .45f), CircleShape),
             contentAlignment = Alignment.Center
         ) {
-            Icon(Icons.Default.SportsSoccer, null, tint = Color(0xFF0B241E), modifier = Modifier.size(30.dp))
+            Icon(Icons.Default.SportsSoccer, null, tint = Color(0xFF211523), modifier = Modifier.size(31.dp))
         }
     }
 }
