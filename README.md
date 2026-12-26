@@ -16,6 +16,13 @@
 
 تصاویر زمینه و خبر در نسخهٔ فعلی از منابع تصویری اینترنتی بارگذاری می‌شوند و برای نمایش به اتصال اینترنت نیاز دارند.
 
+## منابع عکس‌های واقعی فوتبال
+
+- عکس استادیوم سن‌سیرو هنگام مسابقه: [PickPik – Wide view of San Siro stadium](https://www.pickpik.com/en/free-stock-photo-y4dq2)؛ صفحهٔ منبع مجوز استفادهٔ تجاری رایگان را اعلام می‌کند.
+- عکس‌های اکشن مسابقه: [Pexels – Professional Soccer Match in Action on Field](https://www.pexels.com/photo/professional-soccer-match-in-action-on-field-31543197/) و [Pexels – Intense Football Match Action on the Field](https://www.pexels.com/photo/intense-football-match-action-on-the-field-32190734/)؛ هر دو در صفحهٔ منبع با مجوز Free to use معرفی شده‌اند.
+
+تصاویر از عکس‌های عکاسی‌شده استفاده می‌کنند و برای بارگذاری آنلاین به اینترنت نیاز دارند.
+
 ## فناوری‌ها
 
 - Kotlin و Jetpack Compose
