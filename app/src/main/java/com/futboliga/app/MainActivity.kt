@@ -177,10 +177,10 @@ fun FutboligaApp() {
                             SectionHeader("تصاویر و گزارش‌ها", "همه خبرها", ink, muted)
                             Row(horizontalArrangement = Arrangement.spacedBy(11.dp)) {
                                 NewsTile("از سکو تا مستطیل سبز", "گزارش تصویری فوتبال",
-                                    "https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=900&q=88",
+                                    "https://images.pexels.com/photos/31543197/pexels-photo-31543197.jpeg?cs=srgb&dl=pexels-franco-monsalvo-252430633-31543197.jpg&fm=jpg",
                                     panel, ink, muted, Modifier.weight(1f))
                                 NewsTile("شور فوتبال", "لحظه‌های تماشایی بازی",
-                                    "https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=900&q=88",
+                                    "https://images.pexels.com/photos/32190734/pexels-photo-32190734.jpeg?cs=srgb&dl=pexels-franco-monsalvo-252430633-32190734.jpg&fm=jpg",
                                     panel, ink, muted, Modifier.weight(1f))
                             }
                         } }
@@ -229,13 +229,13 @@ private fun HeroCard() {
             .background(Brush.linearGradient(listOf(Color(0xFF153D32), Color(0xFF071B20), Color(0xFF142A3D))))
     ) {
         AsyncImage(
-            model = "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=1400&q=90",
+            model = "https://a0.pickpik.com/images/155/58/wide-view-of-san-siro-stadium-during-a-football-match-at-dusk.jpg",
             contentDescription = "ورزشگاه فوتبال در شب",
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize()
         )
         Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(
-            listOf(Color(0xF0061714), Color(0xC908211B), Color(0x30101C28))
+            listOf(Color(0xA5061714), Color(0x6608211B), Color(0x220C1628))
         )))
         Canvas(Modifier.fillMaxSize()) {
             val stroke = 1.4.dp.toPx()
@@ -291,6 +291,19 @@ private fun MatchPreviewCard(panel: Color, raised: Color, ink: Color, muted: Col
             .background(Brush.linearGradient(listOf(Color(0xFF173B32), Color(0xFF0B1B25), Color(0xFF17283B))))
             .border(1.dp, Color.White.copy(alpha = .09f), RoundedCornerShape(26.dp))
     ) {
+        AsyncImage(
+            model = "https://images.pexels.com/photos/32190734/pexels-photo-32190734.jpeg?cs=srgb&dl=pexels-franco-monsalvo-252430633-32190734.jpg&fm=jpg",
+            contentDescription = "بازیکنان در جریان مسابقه فوتبال",
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize()
+        )
+        Box(
+            Modifier.fillMaxSize().background(
+                Brush.linearGradient(
+                    listOf(Color(0xA807181A), Color(0x96101C29), Color(0xB70C1628))
+                )
+            )
+        )
         Canvas(Modifier.fillMaxSize()) {
             drawCircle(Color(0xFF35E66B).copy(alpha = .11f), size.height * .8f, Offset(size.width * .98f, size.height * .12f))
             drawCircle(Color(0xFF70D6FF).copy(alpha = .08f), size.height * .65f, Offset(size.width * .02f, size.height * .92f))
@@ -420,7 +433,7 @@ private fun NewsTile(title: String, subtitle: String, imageUrl: String, panel: C
                 Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xCC06131F)))))
                 Surface(Modifier.align(Alignment.BottomStart).padding(9.dp),
                     color = Color(0xCC0D2830), shape = RoundedCornerShape(20.dp)) {
-                    Text("تصویر نمونه", color = Lime, modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp), fontSize = 8.sp, fontWeight = FontWeight.Bold)
+                    Text("گزارش تصویری", color = Lime, modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp), fontSize = 8.sp, fontWeight = FontWeight.Bold)
                 }
             }
             Column(Modifier.padding(11.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
