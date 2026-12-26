@@ -84,7 +84,7 @@ fun FutboligaApp() {
     val raised = if (darkMode) Color(0xFF202C43) else Color(0xFFE7ECF3)
     val ink = if (darkMode) Color(0xFFF5F7FC) else Color(0xFF172238)
     val muted = if (darkMode) Color(0xFF98A6BE) else Color(0xFF718096)
-    val primary = if (darkMode) Color(0xFFFF7048) else Color(0xFFE65332)
+    val primary = if (darkMode) Color(0xFF35E66B) else Color(0xFFE65332)
     MaterialTheme(
         colorScheme = if (darkMode) darkColorScheme(primary = primary, secondary = Color(0xFF70D6FF), background = background, surface = panel)
         else lightColorScheme(primary = primary, secondary = Color(0xFF168DB7), background = background, surface = panel)
@@ -128,7 +128,7 @@ fun FutboligaApp() {
                 ).padding(safeArea)) {
                     Canvas(Modifier.fillMaxSize()) {
                         drawCircle(Color(0xFF3159A8).copy(alpha = if (darkMode) .13f else .05f), size.width * .55f, Offset(size.width * .98f, size.height * .08f))
-                        drawCircle(Color(0xFFFF7048).copy(alpha = if (darkMode) .08f else .035f), size.width * .42f, Offset(size.width * .02f, size.height * .38f))
+                        drawCircle(Color(0xFF35E66B).copy(alpha = if (darkMode) .08f else .035f), size.width * .42f, Offset(size.width * .02f, size.height * .38f))
                         for (i in 0..11) {
                             val y = size.height * (i / 11f)
                             drawLine(Color.White.copy(alpha = if (darkMode) .018f else .035f), Offset(0f, y), Offset(size.width, y), 1f)
@@ -198,30 +198,35 @@ fun FutboligaApp() {
 private fun TopBar(ink: Color, muted: Color, darkMode: Boolean, onTheme: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(
-            Modifier.size(49.dp).shadow(14.dp, RoundedCornerShape(17.dp)).clip(RoundedCornerShape(17.dp))
-                .background(Brush.linearGradient(listOf(Color(0xFFFF815A), Color(0xFFFFB45B)))),
+            Modifier.size(48.dp).shadow(16.dp, RoundedCornerShape(16.dp)).clip(RoundedCornerShape(16.dp))
+                .background(Brush.linearGradient(listOf(Color(0xFF39F078), Color(0xFF087D49))))
+                .border(1.dp, Color.White.copy(alpha = .28f), RoundedCornerShape(16.dp)),
             contentAlignment = Alignment.Center
         ) {
-            Icon(Icons.Default.SportsSoccer, null, tint = Color(0xFF211523), modifier = Modifier.size(29.dp))
+            Icon(Icons.Default.SportsSoccer, null, tint = Color(0xFF062417), modifier = Modifier.size(29.dp))
         }
-        Spacer(Modifier.width(11.dp))
+        Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
-            Text("فوتبالیگا", color = ink, fontSize = 24.sp, fontWeight = FontWeight.Black, letterSpacing = (-.7).sp)
-            Text("نبض فوتبال ایران", color = muted, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, letterSpacing = .4.sp)
+            Text("فوتبالیگا", color = ink, fontSize = 23.sp, fontWeight = FontWeight.Black, letterSpacing = (-.8).sp)
+            Text("F U T B O L I G A   •   نبض فوتبال ایران", color = Color(0xFF42E77B), fontSize = 8.sp, fontWeight = FontWeight.ExtraBold)
         }
-        IconButton(onClick = onTheme) {
-            Icon(if (darkMode) Icons.Default.LightMode else Icons.Default.DarkMode, "تغییر پوسته", tint = Color(0xFFFFB45B))
+        listOf(Icons.Default.Notifications to "اعلان‌ها", Icons.Default.Search to "جستجو", Icons.Default.Settings to "تنظیمات").forEach { (icon, label) ->
+            Box(
+                Modifier.padding(start = 5.dp).size(38.dp).shadow(7.dp, CircleShape)
+                    .clip(CircleShape).background(Color(0xCC17263A))
+                    .border(1.dp, Color.White.copy(alpha = .13f), CircleShape),
+                contentAlignment = Alignment.Center
+            ) { Icon(icon, label, tint = Color.White, modifier = Modifier.size(19.dp)) }
         }
-        IconButton(onClick = {}) { Icon(Icons.Default.Search, "جستجو", tint = ink) }
     }
 }
 
 @Composable
 private fun HeroCard() {
     Box(
-        Modifier.fillMaxWidth().height(252.dp).shadow(22.dp, RoundedCornerShape(30.dp))
+        Modifier.fillMaxWidth().height(270.dp).shadow(22.dp, RoundedCornerShape(30.dp))
             .clip(RoundedCornerShape(30.dp))
-            .background(Brush.linearGradient(listOf(Color(0xFF263F72), Color(0xFF101B34), Color(0xFF321F35))))
+            .background(Brush.linearGradient(listOf(Color(0xFF153D32), Color(0xFF071B20), Color(0xFF142A3D))))
     ) {
         AsyncImage(
             model = "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=1400&q=90",
@@ -230,12 +235,12 @@ private fun HeroCard() {
             modifier = Modifier.fillMaxSize()
         )
         Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(
-            listOf(Color(0xF0081020), Color(0xC90B1730), Color(0x35101C28))
+            listOf(Color(0xF0061714), Color(0xC908211B), Color(0x30101C28))
         )))
         Canvas(Modifier.fillMaxSize()) {
             val stroke = 1.4.dp.toPx()
             val line = Color.White.copy(alpha = .17f)
-            drawCircle(Color(0xFFFF7048).copy(alpha = .15f), size.height * .55f, Offset(size.width * .92f, size.height * .12f))
+            drawCircle(Color(0xFF35E66B).copy(alpha = .15f), size.height * .55f, Offset(size.width * .92f, size.height * .12f))
             drawCircle(line, size.height * .27f, Offset(size.width * .82f, size.height * .53f), style = Stroke(stroke))
             drawLine(line, Offset(size.width * .68f, 0f), Offset(size.width * .68f, size.height), strokeWidth = stroke)
             for (i in 0..5) {
@@ -248,14 +253,14 @@ private fun HeroCard() {
             verticalArrangement = Arrangement.spacedBy(11.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                Box(Modifier.size(7.dp).clip(CircleShape).background(Color(0xFFFF7048)))
-                Text("فصل ۱۴۰۵–۱۴۰۶  /  لیگ برتر", color = Color(0xFFFFC1A9), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                Box(Modifier.size(7.dp).clip(CircleShape).background(Color(0xFF35E66B)))
+                Text("فصل ۱۴۰۵–۱۴۰۶  /  لیگ برتر", color = Color(0xFFB8FFD0), fontSize = 10.sp, fontWeight = FontWeight.Bold)
             }
             Text("فوتبال، فقط\nیک بازی نیست.", color = Color.White, fontSize = 30.sp,
                 lineHeight = 38.sp, fontWeight = FontWeight.Black, letterSpacing = (-.6).sp)
             Text("تمام اتفاقات فوتبال ایران را دنبال کن", color = Color(0xFFD8E2F3), fontSize = 11.sp, fontWeight = FontWeight.Medium)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Surface(color = Color(0xFFFF7048), shape = RoundedCornerShape(10.dp)) {
+                Surface(color = Color(0xFF35E66B), shape = RoundedCornerShape(10.dp)) {
                     Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text("کشف دنیای فوتبال", color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Black)
                         Spacer(Modifier.width(5.dp))
@@ -283,21 +288,21 @@ private fun MatchPreviewCard(panel: Color, raised: Color, ink: Color, muted: Col
     Box(
         Modifier.fillMaxWidth().shadow(18.dp, RoundedCornerShape(26.dp))
             .clip(RoundedCornerShape(26.dp))
-            .background(Brush.linearGradient(listOf(Color(0xFF202C46), Color(0xFF111A2D), Color(0xFF292039))))
+            .background(Brush.linearGradient(listOf(Color(0xFF173B32), Color(0xFF0B1B25), Color(0xFF17283B))))
             .border(1.dp, Color.White.copy(alpha = .09f), RoundedCornerShape(26.dp))
     ) {
         Canvas(Modifier.fillMaxSize()) {
-            drawCircle(Color(0xFFFF7048).copy(alpha = .11f), size.height * .8f, Offset(size.width * .98f, size.height * .12f))
+            drawCircle(Color(0xFF35E66B).copy(alpha = .11f), size.height * .8f, Offset(size.width * .98f, size.height * .12f))
             drawCircle(Color(0xFF70D6FF).copy(alpha = .08f), size.height * .65f, Offset(size.width * .02f, size.height * .92f))
         }
         Column(Modifier.padding(17.dp), verticalArrangement = Arrangement.spacedBy(17.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                    Text("بازی ویژه", color = Color(0xFFFFA080), fontSize = 10.sp, fontWeight = FontWeight.Black)
+                    Text("بازی ویژه", color = Color(0xFF8CFFAE), fontSize = 10.sp, fontWeight = FontWeight.Black)
                     Text("لیگ برتر خلیج فارس", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.ExtraBold)
                 }
-                Surface(color = Color(0xFFFF7048).copy(alpha = .16f), shape = RoundedCornerShape(10.dp)) {
-                    Text("دربی تهران", color = Color(0xFFFFA080), modifier = Modifier.padding(horizontal = 11.dp, vertical = 7.dp),
+                Surface(color = Color(0xFF35E66B).copy(alpha = .16f), shape = RoundedCornerShape(10.dp)) {
+                    Text("دربی تهران", color = Color(0xFF8CFFAE), modifier = Modifier.padding(horizontal = 11.dp, vertical = 7.dp),
                         fontSize = 9.sp, fontWeight = FontWeight.Black)
                 }
             }
@@ -310,7 +315,7 @@ private fun MatchPreviewCard(panel: Color, raised: Color, ink: Color, muted: Col
                 }
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("— : —", color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.Black, letterSpacing = 1.sp)
-                    Text("VS", color = Color(0xFFFFB45B), fontSize = 10.sp, fontWeight = FontWeight.Black, letterSpacing = 3.sp)
+                    Text("VS", color = Color(0xFFFFC85A), fontSize = 10.sp, fontWeight = FontWeight.Black, letterSpacing = 3.sp)
                 }
                 Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     ClubLogo(away, 68)
@@ -322,7 +327,7 @@ private fun MatchPreviewCard(panel: Color, raised: Color, ink: Color, muted: Col
                 Spacer(Modifier.width(7.dp))
                 Text("زمان و نتیجه پس از اتصال سرویس مسابقات نمایش داده می‌شود",
                     color = Color(0xFFB4C0D4), fontSize = 9.sp, modifier = Modifier.weight(1f))
-                Icon(Icons.Default.ChevronLeft, null, tint = Color(0xFFFF805B), modifier = Modifier.size(19.dp))
+                Icon(Icons.Default.ChevronLeft, null, tint = Color(0xFF35E66B), modifier = Modifier.size(19.dp))
             }
         }
     }
@@ -430,7 +435,7 @@ private fun NewsTile(title: String, subtitle: String, imageUrl: String, panel: C
 private fun StatsBanner(ink: Color, muted: Color) {
     Box(
         Modifier.fillMaxWidth().shadow(12.dp, RoundedCornerShape(22.dp)).clip(RoundedCornerShape(22.dp))
-            .background(Brush.horizontalGradient(listOf(Color(0xFF0C594B), Color(0xFF102B3D), Color(0xFF17253B))))
+            .background(Brush.horizontalGradient(listOf(Color(0xFF08764A), Color(0xFF102B2D), Color(0xFF17253B))))
             .padding(17.dp)
     ) {
         Canvas(Modifier.fillMaxSize()) {
